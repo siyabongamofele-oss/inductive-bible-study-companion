@@ -23,6 +23,7 @@ export interface StudySession {
   chartNotes: string;
   bri: BRI;
   createdAt: number;
+  updatedAt?: number;
 }
 
 export interface StudyContext {

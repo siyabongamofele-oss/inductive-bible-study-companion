@@ -59,6 +59,7 @@ const PrivacyLaunch: React.FC = () => (
         </div>
         <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600 marker:text-emerald-700">
           <li>From the Dashboard, choose <strong>Back up all studies</strong> to download a JSON copy you can keep somewhere safe.</li>
+          <li>From an open study, choose <strong>Print / Save PDF</strong> to use your browser&apos;s print dialog. The printable copy is generated on this device.</li>
           <li>Choose <strong>Restore backup</strong> on the Dashboard to import a backup. Existing studies are kept; matching study IDs are replaced.</li>
           <li>Delete an individual study from its Dashboard card. Deletion cannot be undone unless you have an earlier backup.</li>
           <li>Clearing this site&apos;s browser data can remove studies from this browser. Export first, and keep in mind that a backup file may still contain the data.</li>

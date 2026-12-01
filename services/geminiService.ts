@@ -2,6 +2,8 @@ import { BRI, StudyStep } from '../types';
 
 type Message = { role: 'user' | 'model'; text: string };
 
+export const AI_FEATURES_ENABLED = import.meta.env.VITE_AI_ENABLED === 'true';
+
 const requestAI = async <T>(body: Record<string, unknown>): Promise<T> => {
   const response = await fetch('/api/ai', {
     method: 'POST',

@@ -12,3 +12,100 @@ body {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
+
+.print-document {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0.75in;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  #root,
+  #root > div,
+  #root main,
+  .print-workspace {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .print-document,
+  .print-document * {
+    visibility: visible !important;
+  }
+
+  .print-document {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    color: #0f172a;
+    background: white;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11pt;
+    line-height: 1.55;
+  }
+
+  .print-document h1 {
+    margin: 0 0 0.25rem;
+    font-size: 24pt;
+  }
+
+  .print-document h2 {
+    margin: 1.25rem 0 0.4rem;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 0.2rem;
+    font-size: 15pt;
+    break-after: avoid;
+  }
+
+  .print-document p,
+  .print-document ul,
+  .print-document dl {
+    margin: 0.4rem 0;
+  }
+
+  .print-document li {
+    margin: 0.2rem 0;
+    break-inside: avoid;
+  }
+
+  .print-meta {
+    color: #475569;
+    font-family: Arial, sans-serif;
+    font-size: 9pt;
+  }
+
+  .print-pre-wrap {
+    white-space: pre-wrap;
+  }
+
+  .print-bri {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 0.15rem 0.75rem;
+  }
+
+  .print-bri dt {
+    font-weight: bold;
+  }
+}

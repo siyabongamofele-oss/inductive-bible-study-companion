@@ -126,7 +126,8 @@ const App: React.FC = () => {
         audience: '',
         location: ''
       },
-      createdAt: Date.now()
+      createdAt: Date.now(),
+      updatedAt: Date.now()
     };
     setSessions(prev => [newSession, ...prev]);
     setCurrentSessionId(newSession.id);
@@ -139,7 +140,9 @@ const App: React.FC = () => {
   };
 
   const handleSaveSession = useCallback((updatedSession: StudySession) => {
-    setSessions(prev => prev.map(s => s.id === updatedSession.id ? updatedSession : s));
+    setSessions(prev => prev.map(s =>
+      s.id === updatedSession.id ? { ...updatedSession, updatedAt: Date.now() } : s
+    ));
   }, []);
 
   const handleDeleteSession = (id: string) => {
@@ -210,9 +213,27 @@ const App: React.FC = () => {
   };
 
   const activeSession = sessions.find(s => s.id === currentSessionId);
-  const filteredSessions = sessions.filter(session =>
-    `${session.title} ${session.passage}`.toLowerCase().includes(search.toLowerCase())
-  );
+  const filteredSessions = sessions.filter(session => {
+    const searchable = [
+      session.title,
+      session.passage,
+      ...session.observations,
+      ...session.interpretations,
+      ...session.applications,
+      session.chartNotes
+    ].join(' ').toLowerCase();
+    return searchable.includes(search.toLowerCase());
+  });
+
+  const getStudyProgress = (session: StudySession) => {
+    const completed = [
+      session.observations.some(item => item.trim()),
+      session.interpretations.some(item => item.trim()) || Object.values(session.bri).some(item => item.trim()),
+      session.applications.some(item => item.trim()),
+      Boolean(session.chartNotes.trim())
+    ].filter(Boolean).length;
+    return completed * 25;
+  };
 
   return (
     <Layout activeView={activeView} onNavigate={setActiveView}>
@@ -289,6 +310,12 @@ const App: React.FC = () => {
             />
           </label>
 
+          {sessions.length > 0 && (
+            <p className="mb-4 text-center text-xs text-slate-500">
+              {filteredSessions.length} of {sessions.length} studies
+            </p>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Create New Card */}
             <button 
@@ -314,7 +341,7 @@ const App: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-medium px-2 py-1 bg-slate-100 text-slate-600 rounded-full">
-                      {new Date(session.createdAt).toLocaleDateString()}
+                      {new Date(session.updatedAt || session.createdAt).toLocaleDateString()}
                     </span>
                     <button
                       onClick={() => handleDeleteSession(session.id)}
@@ -331,6 +358,19 @@ const App: React.FC = () => {
                   <p className="text-sm text-slate-500 line-clamp-3 mb-4 flex-1">
                   {session.passage || "No scripture added yet..."}
                   </p>
+
+                  <div className="mb-4">
+                    <div className="mb-1 flex items-center justify-between text-xs">
+                      <span className="font-medium text-slate-600">Study progress</span>
+                      <span className="text-slate-500">{getStudyProgress(session)}%</span>
+                    </div>
+                    <div className="h-1.5 overflow-hidden rounded-full bg-slate-100" aria-label={`${getStudyProgress(session)}% complete`}>
+                      <div
+                        className="h-full rounded-full bg-indigo-500 transition-all"
+                        style={{ width: `${getStudyProgress(session)}%` }}
+                      />
+                    </div>
+                  </div>
 
                   <div className="mt-auto pt-4 border-t border-slate-100 flex items-center gap-4 text-xs text-slate-400 w-full">
                     <span className="flex items-center gap-1">

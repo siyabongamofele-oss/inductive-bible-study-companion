@@ -1,13 +1,13 @@
 # Inductive Bible Study Companion
 
-A browser-based workspace for studying a passage through observation, interpretation, application, and charting. Studies are saved in the current browser, can be exported individually as Markdown, and can be backed up or restored together as a versioned JSON file. If saved data cannot be read, the app offers a download before allowing the library to be replaced. Gemini-powered coaching and suggestions run through a server-side API route so the provider key is not included in the browser bundle.
+A browser-based workspace for studying a passage through observation, interpretation, application, and charting. Studies are saved in the current browser, can be exported individually as Markdown or printed/saved as PDF through the browser, and can be backed up or restored together as a versioned JSON file. If saved data cannot be read, the app offers a download before allowing the library to be replaced. Gemini-powered coaching and suggestions run through a server-side API route so the provider key is not included in the browser bundle.
 
 ## Run locally
 
 **Prerequisites:** Node.js `^20.19.0` or `>=22.12.0`.
 
 1. Install dependencies: `npm install`
-2. Copy `.env.example` to `.env.local`. Set `GEMINI_API_KEY` there and set `AI_ENABLED=true` only if your provider permits your intended audience and use case. Keep the key server-side; never add a `VITE_` prefix. With AI disabled, the study workspace remains usable and AI requests return a clear unavailable message.
+2. Copy `.env.example` to `.env.local`. Set `GEMINI_API_KEY` there and set both `AI_ENABLED=true` and `VITE_AI_ENABLED=true` only if your provider permits your intended audience and use case and the `/api/ai` server route is available. Keep the key server-side; never add a `VITE_` prefix to it. With AI disabled, the study workspace remains usable without AI controls.
 3. Run `npx vercel dev` so both the Vite app and `/api/ai` serverless function are available locally.
 4. Open the local URL printed by Vercel CLI.
 
@@ -17,10 +17,14 @@ A browser-based workspace for studying a passage through observation, interpreta
 
 1. Put the project in a Git repository and push it to a private or public GitHub repository.
 2. Import that repository into Vercel. The checked-in `vercel.json` selects Vite, `npm run build`, and `dist`.
-3. Keep `AI_ENABLED` unset or set it to `false` in Vercel until you have confirmed the provider's terms permit your intended audience and use case. If approved, set `AI_ENABLED=true` and add `GEMINI_API_KEY` in the Vercel project's server-side Environment Variables. Do not put the key in client-side environment variables.
+3. Keep `AI_ENABLED` and `VITE_AI_ENABLED` unset or set to `false` in Vercel until you have confirmed the provider's terms permit your intended audience and use case. If approved, set both to `true`, and add `GEMINI_API_KEY` in the Vercel project's server-side Environment Variables. `VITE_AI_ENABLED` only controls whether the browser shows AI controls; it is not a secret or a substitute for the server-side `AI_ENABLED` check. Never expose the API key in client-side environment variables.
 4. Deploy a Preview first. Verify creating/editing/reloading/exporting studies, backing up and restoring a library, and each AI feature; confirm installation over HTTPS and offline app-shell loading after an initial online visit. Browsers without an automatic install prompt show manual instructions; AI features require an internet connection.
 5. Promote the verified deployment to Production and attach a domain. A PWA install is a web app, not an iOS App Store or Google Play submission.
 6. Before sharing publicly, set provider quotas/billing alerts and add abuse prevention/rate limiting to `/api/ai`. The function protects the API key but is not, by itself, a cost-control or user-authentication system.
+
+### GitHub Pages (static-only)
+
+The repository also deploys `main` to [the public GitHub Pages site](https://siyabongamofele-oss.github.io/inductive-bible-study-companion/). GitHub Pages serves the static PWA but does not run `/api/ai`; its workflow explicitly disables AI controls. Use the static deployment for the core, local-only study workflow, or use Vercel when an approved server-side AI endpoint is required. Do not enable the browser flag unless the matching server endpoint is deployed and AI is approved.
 
 ## Before public launch
 
@@ -36,7 +40,7 @@ The app is an independent study aid and is not an official publication of or end
 ## Monetization path
 
 1. **Validate first:** Interview Bible-study learners, leaders, and small groups; observe whether they repeatedly use the workflow and which problem they would pay to solve. Start with a web launch and a no-payment pilot rather than building billing into this prototype.
-2. **Test a simple offer:** Keep basic personal studies free; test a paid individual plan for reusable study templates and richer exports, plus a group/church plan for shared curricula and leader tools. These are hypotheses, not validated demand or implemented entitlements. The current app has no accounts, cloud sync, or payment system, so do not promise cross-device storage or paid access controls until those exist. Avoid unlimited AI; set fair-use limits from measured provider cost.
+2. **Test a simple offer:** Keep basic personal studies free; test a paid individual plan for reusable study templates and polished export layouts beyond the built-in Markdown and browser-print/PDF options, plus a group/church plan for shared curricula and leader tools. These are hypotheses, not validated demand or implemented entitlements. The current app has no accounts, cloud sync, or payment system, so do not promise cross-device storage or paid access controls until those exist. Avoid unlimited AI; set fair-use limits from measured provider cost.
 3. **Add billing only after demand:** For web subscriptions, use hosted checkout (for example, [Stripe Checkout](https://docs.stripe.com/billing/subscriptions/build-subscriptions.md?payment-ui=checkout&ui=stripe-hosted)), then verify subscription status server-side before granting paid features. Plan for sales tax, refunds, cancellation, support, and billing webhooks. Review [Stripe Tax](https://docs.stripe.com/tax) and local requirements. Your own paid subscription does not itself make Gemini API access a Google Paid Service; check the Cloud project's billing status and Google's regional requirements separately.
 4. **Re-check scripture licenses:** Confirm any paid tier, group sharing, caching, or generated study material is within the translation license. An otherwise viable subscription can still be blocked by content rights.
 

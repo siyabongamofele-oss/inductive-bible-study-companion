@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { StudyStep, StudySession, STEP_DESCRIPTIONS, BRI } from '../types';
 import Assistant from './Assistant';
-import { suggestParagraphTitle, suggestThemes, suggestBRI } from '../services/geminiService';
-import { Eye, BookOpen, Heart, Layout as LayoutIcon, Wand2, Volume2, Download } from 'lucide-react';
+import { AI_FEATURES_ENABLED, suggestParagraphTitle, suggestThemes, suggestBRI } from '../services/geminiService';
+import { Eye, BookOpen, Heart, Layout as LayoutIcon, Wand2, Volume2, Download, Printer } from 'lucide-react';
 
 interface StudyWorkspaceProps {
   session: StudySession;
@@ -14,7 +14,7 @@ const StudyWorkspace: React.FC<StudyWorkspaceProps> = ({ session: initialSession
   const [activeTab, setActiveTab] = useState<StudyStep>(initialSession.currentStep);
   const [aiError, setAiError] = useState('');
   const [isAssistantOpen, setIsAssistantOpen] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches
+    AI_FEATURES_ENABLED && typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches
   );
 
   useEffect(() => {
@@ -114,6 +114,8 @@ const StudyWorkspace: React.FC<StudyWorkspaceProps> = ({ session: initialSession
     link.click();
     URL.revokeObjectURL(url);
   };
+
+  const printStudy = () => window.print();
 
   const tabColors: Record<StudyStep, string> = {
     [StudyStep.OBSERVATION]: 'border-blue-500 text-blue-700 bg-blue-50/30',
@@ -218,12 +220,14 @@ const StudyWorkspace: React.FC<StudyWorkspaceProps> = ({ session: initialSession
                     <h4 className="font-bold text-slate-800 flex items-center gap-2 text-sm uppercase tracking-wide">
                         Basic Required Information (BRI)
                     </h4>
-                    <button 
-                        onClick={handleSuggestBRI} 
-                        className="text-xs bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full hover:bg-amber-200 flex items-center gap-1 font-medium transition-colors"
-                    >
-                        <Wand2 size={12}/> Auto-fill with AI
-                    </button>
+                    {AI_FEATURES_ENABLED && (
+                      <button
+                          onClick={handleSuggestBRI}
+                          className="text-xs bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full hover:bg-amber-200 flex items-center gap-1 font-medium transition-colors"
+                      >
+                          <Wand2 size={12}/> Auto-fill with AI
+                      </button>
+                    )}
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
@@ -337,7 +341,7 @@ const StudyWorkspace: React.FC<StudyWorkspaceProps> = ({ session: initialSession
                 Create Paragraph Titles (max 4 words from text). Identify segments. Trace themes.
               </p>
             </div>
-            <div className="flex gap-2 mb-2 flex-wrap">
+            {AI_FEATURES_ENABLED && <div className="flex gap-2 mb-2 flex-wrap">
                  <button 
                     onClick={handleSuggestTitle}
                     className="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full hover:bg-purple-200 flex items-center gap-1"
@@ -350,7 +354,7 @@ const StudyWorkspace: React.FC<StudyWorkspaceProps> = ({ session: initialSession
                  >
                     <Wand2 size={12}/> Identify Themes
                  </button>
-            </div>
+            </div>}
             <textarea
               value={session.chartNotes}
               onChange={(e) => setSession({...session, chartNotes: e.target.value})}
@@ -363,7 +367,7 @@ const StudyWorkspace: React.FC<StudyWorkspaceProps> = ({ session: initialSession
   };
 
   return (
-    <div className="flex h-full">
+    <div className="print-workspace flex h-full">
       {/* Main Study Area */}
       <div className="flex-1 flex flex-col h-full overflow-hidden">
         
@@ -377,7 +381,10 @@ const StudyWorkspace: React.FC<StudyWorkspaceProps> = ({ session: initialSession
               className="w-full max-w-xl text-xl font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-100 rounded"
               placeholder="Untitled Study"
             />
-            <p className="text-xs text-slate-500 mt-1">Changes save automatically on this device.</p>
+            <p className="text-xs text-slate-500 mt-1">
+              Changes save automatically on this device.
+              {!AI_FEATURES_ENABLED && ' AI features are unavailable in this deployment.'}
+            </p>
           </div>
           <div className="flex items-center gap-2 ml-3">
             <button
@@ -387,12 +394,21 @@ const StudyWorkspace: React.FC<StudyWorkspaceProps> = ({ session: initialSession
               <Download size={16} /> Export
             </button>
             <button
+              onClick={printStudy}
+              aria-label="Print study or save as PDF"
+              className="inline-flex items-center gap-2 rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-600 hover:bg-slate-50"
+            >
+              <Printer size={16} />
+              <span className="hidden sm:inline">Print / Save PDF</span>
+              <span className="sm:hidden">Print</span>
+            </button>
+            {AI_FEATURES_ENABLED && <button
               onClick={() => setIsAssistantOpen(!isAssistantOpen)}
               className="p-2 text-slate-500 hover:bg-slate-100 rounded-md"
               aria-label={isAssistantOpen ? 'Close AI assistant' : 'Open AI assistant'}
             >
               {isAssistantOpen ? "Close AI" : "Open AI"}
-            </button>
+            </button>}
           </div>
         </header>
 
@@ -449,14 +465,14 @@ const StudyWorkspace: React.FC<StudyWorkspaceProps> = ({ session: initialSession
       </div>
 
       {/* AI Sidebar */}
-      {isAssistantOpen && (
+      {AI_FEATURES_ENABLED && isAssistantOpen && (
         <div className="hidden lg:block h-full shadow-xl z-10 w-96">
           <Assistant currentStep={activeTab} passageContext={session.passage} />
         </div>
       )}
       
        {/* Mobile AI Overlay */}
-       {isAssistantOpen && (
+       {AI_FEATURES_ENABLED && isAssistantOpen && (
         <div className="lg:hidden fixed inset-0 z-50 bg-white">
             <div className="flex flex-col h-full">
                 <div className="p-4 border-b flex justify-between items-center">
@@ -469,6 +485,48 @@ const StudyWorkspace: React.FC<StudyWorkspaceProps> = ({ session: initialSession
             </div>
         </div>
       )}
+
+      <article className="print-document">
+        <h1>{session.title || 'Untitled Study'}</h1>
+        <p className="print-meta">Created {new Date(session.createdAt).toLocaleDateString()}</p>
+
+        <section>
+          <h2>Scripture passage</h2>
+          <p className="print-pre-wrap">{session.passage || '(none)'}</p>
+        </section>
+
+        <section>
+          <h2>Observation</h2>
+          {session.observations.some(item => item.trim()) ? (
+            <ul>{session.observations.filter(item => item.trim()).map((item, index) => <li key={index}>{item}</li>)}</ul>
+          ) : <p>(none)</p>}
+        </section>
+
+        <section>
+          <h2>Interpretation</h2>
+          <dl className="print-bri">
+            <dt>Author</dt><dd>{session.bri.author || '(not recorded)'}</dd>
+            <dt>Date</dt><dd>{session.bri.date || '(not recorded)'}</dd>
+            <dt>Audience</dt><dd>{session.bri.audience || '(not recorded)'}</dd>
+            <dt>Location</dt><dd>{session.bri.location || '(not recorded)'}</dd>
+          </dl>
+          {session.interpretations.some(item => item.trim()) ? (
+            <ul>{session.interpretations.filter(item => item.trim()).map((item, index) => <li key={index}>{item}</li>)}</ul>
+          ) : <p>(none)</p>}
+        </section>
+
+        <section>
+          <h2>Application</h2>
+          {session.applications.some(item => item.trim()) ? (
+            <ul>{session.applications.filter(item => item.trim()).map((item, index) => <li key={index}>{item}</li>)}</ul>
+          ) : <p>(none)</p>}
+        </section>
+
+        <section>
+          <h2>Charting notes</h2>
+          <p className="print-pre-wrap">{session.chartNotes || '(none)'}</p>
+        </section>
+      </article>
     </div>
   );
 };

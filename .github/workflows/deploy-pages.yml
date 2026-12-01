@@ -27,6 +27,7 @@ jobs:
       - run: npm run build
         env:
           GITHUB_ACTIONS: true
+          VITE_AI_ENABLED: 'false'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

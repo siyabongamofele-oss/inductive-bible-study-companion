@@ -27,8 +27,8 @@ Recruit 20-30 target users for a 2-week pilot.
 
 ## Pricing hypotheses to test
 
-- Free: one local study library, core four-step workflow, Markdown export, JSON backup/restore.
-- Individual: reusable templates, PDF or print layout, richer study history, and higher fair-use AI allowance.
+- Free: one local study library, core four-step workflow, Markdown export, browser print/save as PDF, and JSON backup/restore.
+- Individual: reusable templates, polished export layouts beyond browser print, richer study history, and higher fair-use AI allowance.
 - Group: leader-created templates, shared cohort guides, and export controls.
 - Organization: volume pricing, branded materials, training, and support.
 
