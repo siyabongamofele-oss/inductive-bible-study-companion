@@ -2,6 +2,10 @@
 
 **Status:** research-backed launch plan, not a claim of validated demand or legal advice.
 
+## Current project status
+
+The web/PWA is already publicly available on [GitHub Pages](https://siyabongamofele-oss.github.io/inductive-bible-study-companion/). That is a static, free pilot: AI is disabled there, and the site has no accounts, cloud sync, subscriptions, or paid entitlements. A pull-request build workflow now checks TypeScript and the production Vite build before merge. Publishing commercially or enabling AI remains blocked on the operator's policy/contact details, content permissions, jurisdiction-specific privacy review, and production cost/abuse controls.
+
 ## Market position
 
 YouVersion offers broad, free Scripture reading, audio, plans, notes, offline access, and community at global scale. Its own product page describes more than 710 million installs and 3,500+ Bible versions. IBS Companion should not compete on translation breadth or free Scripture access.
@@ -28,20 +32,24 @@ Recruit 20-30 target users for a 2-week pilot.
 ## Pricing hypotheses to test
 
 - Free: one local study library, core four-step workflow, Markdown export, browser print/save as PDF, and JSON backup/restore.
-- Individual: reusable templates, polished export layouts beyond browser print, richer study history, and higher fair-use AI allowance.
+- First payment test: an optional one-time project-support payment through a hosted payment link, with the study workflow still free. It avoids building subscription entitlements, but does not remove business, tax, consumer-law, refund, or commercial-hosting obligations. Do not describe payments as tax-deductible charitable donations unless the recipient and contribution qualify.
+- Individual: reusable templates, polished export layouts beyond browser print, and richer study history. Offer AI only if a provider permits the actual audience and use, with fair-use limits based on measured cost.
 - Group: leader-created templates, shared cohort guides, and export controls.
 - Organization: volume pricing, branded materials, training, and support.
 
-Use a measured provider cost, fair-use limit, and server-side quota before charging for AI. Never advertise unlimited AI.
+Use a measured provider cost, fair-use limit, and server-side quota before charging for AI, and only if a provider permits the actual audience and use. Never advertise unlimited AI.
+Add feature subscriptions only after users demonstrate repeated use and willingness to pay for a specific ongoing benefit. Stripe Payment Links supports hosted one-time and recurring payments: https://docs.stripe.com/payment-links. Verify current provider fees, account eligibility, and local obligations before enabling a payment link.
 
 ## Publication blockers
 
-1. Decide the audience and launch regions. Current Gemini API terms prohibit consumer-directed use, require the API client users to be at least 18, and restrict use to professional or business purposes. Gemini API use in the EEA, UK, and Switzerland requires a Paid Service.
+1. Decide the audience and launch regions. The [Gemini API Additional Terms](https://ai.google.dev/gemini-api/terms), effective March 23, 2026, say the API is for professional or business development, not consumer use; require API users to be at least 18; prohibit clients directed to or likely to be accessed by under-18s; and require Paid Services for users in the EEA, UK, and Switzerland. The planned consumer study app does not fit those terms as currently described. For Gemini, Paid Services requires an active billing account on the Cloud project used for API access; charging app users does not itself qualify. Keep `AI_ENABLED=false` unless the actual use case is eligible, or choose a provider whose terms permit the intended audience and use.
 2. Enable Gemini only after legal and provider approval. Keep AI disabled by default. Enable no human-under-18 audience.
 3. Obtain permissions for every Bible translation, brand, method, font, and image used in the public or paid product.
 4. Publish a real operator identity, privacy notice, terms, support address, refund policy, and data-deletion process.
 5. Configure provider billing alerts, quotas, server-side rate limits, abuse monitoring, and a commercial Vercel plan if needed.
 6. Run preview tests for mobile, keyboard use, recovery, backup/restore, PWA install, API errors, and AI output review.
+
+**Privacy note:** Study notes may reveal religious or philosophical beliefs. For example, GDPR treats those beliefs as special-category personal data and requires specified privacy information when data is collected. Applicability depends on where users are and how the product processes their data; minimize collection and obtain jurisdiction-specific review before targeting those markets. See [GDPR Articles 9 and 13](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng).
 
 ## Monetization dependencies
 
@@ -49,6 +57,10 @@ Accounts, server-side study storage, and entitlement enforcement must exist befo
 
 ## Evidence sources
 
+- Vercel Vite deployment and preview environments: https://vercel.com/docs/frameworks/frontend/vite · https://vercel.com/docs/deployments/environments
+- Vercel domains and environment variables: https://vercel.com/docs/domains/working-with-domains/add-a-domain · https://vercel.com/docs/environment-variables
+- Vite client environment variables: https://vite.dev/guide/env-and-mode.html
+- GDPR text (Articles 9 and 13): https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng
 - YouVersion product page: https://www.youversion.com/bible-app
 - Gemini API terms: https://ai.google.dev/gemini-api/terms
 - Google API terms: https://developers.google.com/terms

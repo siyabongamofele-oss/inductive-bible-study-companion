@@ -150,6 +150,26 @@ const App: React.FC = () => {
     setSessions(prev => prev.filter(session => session.id !== id));
   };
 
+  const handleDeleteAllSessions = () => {
+    if (sessions.length === 0) return;
+    if (!window.confirm(`Permanently delete all ${sessions.length} ${sessions.length === 1 ? 'study' : 'studies'} from this browser? This cannot be undone. Download a backup first if you may need them later.`)) return;
+
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      setSessions(INITIAL_SESSIONS);
+      setCurrentSessionId(null);
+      setActiveView('home');
+      setSearch('');
+      setRecoveryData(null);
+      setLoadError('');
+      setStorageError('');
+      setBackupMessage('All studies were deleted from this browser.');
+    } catch (error) {
+      console.error('Could not delete saved studies from this browser:', error);
+      setStorageError("Your browser could not delete saved studies. Use your browser settings to clear this site's data.");
+    }
+  };
+
   const handleExportBackup = () => {
     const backup = {
       format: BACKUP_FORMAT,
@@ -288,6 +308,13 @@ const App: React.FC = () => {
               className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
               <Upload size={16} /> Restore backup
+            </button>
+            <button
+              onClick={handleDeleteAllSessions}
+              disabled={sessions.length === 0}
+              className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white"
+            >
+              <Trash2 size={16} /> Delete all studies
             </button>
             <input
               ref={backupInputRef}

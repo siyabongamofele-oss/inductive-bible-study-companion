@@ -61,7 +61,7 @@ const PrivacyLaunch: React.FC = () => (
           <li>From the Dashboard, choose <strong>Back up all studies</strong> to download a JSON copy you can keep somewhere safe.</li>
           <li>From an open study, choose <strong>Print / Save PDF</strong> to use your browser&apos;s print dialog. The printable copy is generated on this device.</li>
           <li>Choose <strong>Restore backup</strong> on the Dashboard to import a backup. Existing studies are kept; matching study IDs are replaced.</li>
-          <li>Delete an individual study from its Dashboard card. Deletion cannot be undone unless you have an earlier backup.</li>
+          <li>Delete one study from its Dashboard card, or choose <strong>Delete all studies</strong> to erase the whole library from this browser. Deletion cannot be undone unless you have an earlier backup.</li>
           <li>Clearing this site&apos;s browser data can remove studies from this browser. Export first, and keep in mind that a backup file may still contain the data.</li>
           <li>Use a trusted device and avoid including sensitive personal details in study notes or AI prompts.</li>
         </ul>
@@ -97,7 +97,7 @@ const PrivacyLaunch: React.FC = () => (
           steps in order; keep AI disabled until the audience, region, provider terms, and data handling are approved.
         </p>
         <ol className="list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-200 marker:font-semibold marker:text-amber-300">
-          <li><strong>Choose the first audience and launch regions.</strong> Google&apos;s current Gemini API terms limit use to professional or business purposes, prohibit clients directed to or likely to be accessed by people under 18, and require Paid Services for users in the EEA, UK, and Switzerland. This consumer-facing study app should not enable Gemini unless the actual use is permitted; keep <code>AI_ENABLED=false</code> or select a suitable provider.</li>
+          <li><strong>Choose the first audience and launch regions.</strong> Google&apos;s Gemini API Additional Terms (effective March 23, 2026) say the API is for professional or business development, not consumer use; prohibit clients directed to or likely to be accessed by people under 18; and require Paid Services for users in the EEA, UK, and Switzerland. This consumer-facing study app does not fit those terms as currently described. For Gemini, Paid Services requires an active billing account on the Cloud project used for API access; charging app users does not itself qualify. Keep <code>AI_ENABLED=false</code> unless the actual use case is eligible, or select a provider whose terms permit the intended audience and use.</li>
           <li><strong>Clear content and brand rights.</strong> Obtain permission for the exact Bible translation, method references, fonts, images, and marketing copy used, including commercial use and sending text to an AI provider.</li>
           <li><strong>Finalize operator policies and support.</strong> Replace the linked draft pages with accurate privacy, terms, support, contact, and data deletion/refund information. Document local browser storage, AI disclosures, hosting logs, retention, and how users can reach the operator.</li>
           <li><strong>Control production risk and cost.</strong> Add reliable server-side rate limits, abuse monitoring, provider quotas and budget alerts. The current endpoint limits requests but does not provide production-grade abuse or cost control.</li>
@@ -108,9 +108,12 @@ const PrivacyLaunch: React.FC = () => (
           <h4 className="font-semibold text-white">Monetize only after the pilot proves demand</h4>
           <p className="mt-2 text-sm leading-6 text-slate-300">
             Keep the core study workflow free while interviewing learners and small-group leaders and measuring repeat use.
-            Test paid templates, polished exports, or leader-prepared group guides as hypotheses—not promises. The app has no
-            accounts, shared storage, checkout, or paid-feature enforcement today, so do not sell cloud sync or group access
-            until those capabilities and their privacy, tax, refund, and cancellation flows exist. Avoid unlimited AI.
+            If pilot users ask to support the project, an optional one-time payment link is a simpler first test than a
+            subscription; it still requires accurate operator, refund, tax, and commercial-hosting arrangements. Do not
+            describe payments as tax-deductible donations unless they legally qualify. Test paid templates, polished exports,
+            or leader-prepared group guides only as hypotheses—not promises. The app has no accounts, shared storage,
+            checkout, or paid-feature enforcement today, so do not sell cloud sync or group access until those capabilities
+            and their privacy, tax, refund, and cancellation flows exist. Avoid unlimited AI.
           </p>
         </div>
         <div className="mt-5 flex flex-wrap gap-4 text-sm">
